@@ -1,27 +1,62 @@
 {
-    "name": "cupnoodles/twiliovoice",
-    "type": "tastyigniter-extension",
-    "description": "Make a voice call from Twilio.",
+    "name": "cupnoodles/ti-ext-twiliovoice",
+    "type": "tastyigniter-package",
     "license": "MIT",
+    "description": "Twilio voice calls for TastyIgniter automations: phone a number and read out a message, eg. when an order is placed.",
     "authors": [
-      {
-        "name": "CupNoodles",
-        "email": "daigo.w.kawasaki@gmail.com"
-      }
+        {
+            "name": "CupNoodles"
+        }
     ],
     "require": {
-        "twilio/sdk": "^5.0"
+        "php": "^8.3",
+        "tastyigniter/core": "^v4.5",
+        "tastyigniter/ti-ext-automation": "^v4.0",
+        "twilio/sdk": "^8.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.2",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "sampoyigi/testbench": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CupNoodles\\TwilioVoice\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CupNoodles\\TwilioVoice\\Tests\\": "tests/"
+        }
     },
     "extra": {
-      "tastyigniter-extension": {
-        "code": "cupnoodles.twiliovoice",
-        "name": "TwilioVoice",
-        "icon": {
-          "image": "icon.svg",
-          "backgroundColor": "#147EFB",
-          "color": "#FFF"
+        "tastyigniter-extension": {
+            "code": "cupnoodles.twiliovoice",
+            "name": "Twilio Voice",
+            "icon": {
+                "class": "fa fa-phone",
+                "color": "#FFFFFF",
+                "backgroundColor": "#1B294B"
+            },
+            "homepage": "https://github.com/CupNoodles/ti-ext-twiliovoice"
+        },
+        "branch-alias": {
+            "dev-master": "4.0.x-dev"
         }
-      }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true,
+            "composer/installers": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test:lint": "vendor/bin/pint --test --ansi",
+        "test:lint-fix": "vendor/bin/pint --ansi",
+        "test:pest": "vendor/bin/pest"
     }
-  }
-  
+}

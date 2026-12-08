@@ -1,19 +1,79 @@
-## Twilio Voice Notifications 
+# Twilio Voice for TastyIgniter
 
-Allows for voice calls to be triggered by automation events. 
+Adds a **Send Twilio Voice call** action to TastyIgniter's automations: phone a number and read a
+message aloud when the call is answered. For example, ring the kitchen phone when an order is
+placed, so a new order isn't missed when nobody is watching the screen.
 
-Depends on having an active Twilio account with at least one phone number with voice enabled. Standard Twilio fees will apply per call. 
+You need a [Twilio](https://www.twilio.com) account with a phone number that has Voice enabled.
+Twilio charges for each call.
 
-### Installation
+Built for TastyIgniter v4. The TastyIgniter v3 version is on the `v3` branch.
 
-Clone this repo into `extensions/cupnoodles/twiliovoice`, navigate to this folder and run `composer install` and hit the play button under 'Extensions'. 
+## Installation
 
-### Usage
+### From GitHub (git clone)
 
-Under Settings => Twilio Voice Notification Settings, the origin phone number, account SID and Auth Token are required. Please note that the SID and Auth Token are the ones from Account => General Settings in the Twilio dashboard (not the menu titled "API Keys").
+From your TastyIgniter root folder, clone the extension into `extensions/cupnoodles/twiliovoice`. The
+folder name matters: TastyIgniter finds extensions at `extensions/<vendor>/<name>`. The extension
+uses Twilio's PHP library, so install it with Composer as well:
 
-Unter Tools => Automations, create a new automation with the conditions that you'd like the call to be triggered from.  Under the Actions tab, add the 'Send Twilio Voice Call' action and populate fields for the phone number that you'd like to have receive the call, and the message that you'd like the call to contain. 
+```bash
+git clone https://github.com/CupNoodles/ti-ext-twiliovoice.git extensions/cupnoodles/twiliovoice
+composer require twilio/sdk:^8.0
+php artisan igniter:up
+```
 
-### NB (further todos)
+To update later:
 
-This automation event does not use any queueing features yet. As such, I am unclear of what exactly happens if Twilio attempts to call a landline phone that's busy or unavailable. Most likely, the call will be dropped and you will not receive the notification. Please keep this in mind when using this extension!
+```bash
+cd extensions/cupnoodles/twiliovoice
+git pull
+cd ../../..
+php artisan igniter:up
+```
+
+### With Composer, from GitHub
+
+```bash
+composer config repositories.cupnoodles-twiliovoice vcs https://github.com/CupNoodles/ti-ext-twiliovoice
+composer require cupnoodles/ti-ext-twiliovoice:dev-master
+php artisan igniter:up
+```
+
+Once a version is tagged, you can require `^4.0` instead of `dev-master`.
+
+### Upgrading from v3
+
+Replace the v3 folder with this version (and remove its `vendor` folder), then run
+`php artisan igniter:up`. Your Twilio settings and automations are kept.
+
+## Setting up
+
+1. In **System > Settings > Twilio Voice**, enter:
+   - **Twilio phone number**: the number calls come from, in
+     [E.164 format](https://www.twilio.com/docs/glossary/what-e164), eg. `+12125551234`.
+   - **Account SID** and **Auth token**: from the Account Info panel on your
+     [Twilio console](https://console.twilio.com) home page. Not an API key.
+2. In **Tools > Automations**, create an automation for the event you want, eg. **Order Placed
+   Event**, with any conditions (such as only orders for today).
+3. Add the **Send Twilio Voice call** action, with the number to call (E.164 format) and the
+   message to read. Keep the message short; Twilio charges by the minute.
+
+If a call fails (eg. Twilio rejects the number, or the settings are missing), the reason is recorded
+in the automation's logs. Twilio doesn't retry calls that aren't answered or are busy, so the call
+is missed if nobody picks up.
+
+## Development
+
+Tests use Pest and [sampoyigi/testbench](https://github.com/sampoyigi/testbench), with a fake HTTP
+client in place of Twilio's API, so they don't make calls or need Twilio credentials. Copy
+`phpunit.xml.dist` to `phpunit.xml` and point it at a test database, then:
+
+```bash
+composer install
+vendor/bin/pest
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
